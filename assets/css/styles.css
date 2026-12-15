@@ -584,13 +584,10 @@ h2 .ooo{font-weight:inherit}
 .miembro a:hover{opacity:.88}
 .seal .miembro img{width:auto;height:64px;border-radius:0}
 /* Botón de compra (Libro) */
-.btn-compra{display:inline-flex;align-items:center;gap:16px;background:#fff;border:1px solid var(--oro);padding:12px 14px 12px 24px;transition:transform .2s,box-shadow .2s}
+.btn-compra{display:inline-flex;align-items:center;gap:18px;background:#fff;border:1px solid var(--oro);padding:10px 22px 10px 24px;transition:transform .2s,box-shadow .2s}
 .btn-compra:hover{transform:translateY(-2px);box-shadow:0 14px 30px -14px rgba(0,0,0,.45)}
 .btn-compra .cl{font-size:12px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--carbon)}
-.btn-compra img{height:34px;width:auto;display:block}
-.ml-logo{display:inline-block;background:#ffe600;color:#2d3277;font-weight:700;font-size:15px;padding:8px 14px;border-radius:6px;letter-spacing:0}
+.btn-compra img{height:58px;width:auto;display:block}
 .libro-compra{margin-top:40px}
 .libro-cierre{padding:0 0 var(--sec);text-align:center}
-.btn-compra.dark{background:var(--carbon);border-color:var(--carbon)}
-.btn-compra.dark .cl{color:#fff}
-@media (max-width:900px){.libro-compra{margin-top:30px}.btn-compra{gap:12px;padding:10px 12px 10px 18px}}
+@media (max-width:900px){.libro-compra{margin-top:30px}.btn-compra{gap:14px;padding:8px 18px 8px 18px}.btn-compra img{height:50px}}

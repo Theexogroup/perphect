@@ -581,7 +581,7 @@ page('phamily-office.html', 'PHamily Office | PerPHect',
 
 
 ML_URL = 'https://articulo.mercadolibre.com.mx/MLM-6188726734-el-dilema-de-la-duenitud-_JM'
-ML_LOGO = '<span class="ml-logo">Mercado Libre</span>'  # se reemplaza por el logo oficial
+ML_LOGO = '<img src="/assets/logos/mercado-libre.svg" alt="Mercado Libre" width="1000" height="875">'
 def compra(extra=''):
     return f'<a class="btn-compra{extra}" href="{ML_URL}" target="_blank" rel="noopener" aria-label="Cómpralo en Mercado Libre"><span class="cl">Cómpralo en:</span>{ML_LOGO}</a>'
 
@@ -645,7 +645,7 @@ page('libro.html', 'El Dilema de la Dueñitud | PerPHect',
 </section>
 
 <section class="libro-cierre">
-  <div class="wrap">{compra(' dark')}</div>
+  <div class="wrap">{compra()}</div>
 </section>''')
 
 # ================= 404 =================
