@@ -461,26 +461,19 @@ body:has(header.open) .wa{display:none}
 .libro-hero h1{margin:0;font-size:clamp(46px,6.2vw,84px);line-height:1;max-width:none}
 .libro-hero h1 .t-sm{font-size:.5em;text-transform:none;letter-spacing:0}
 .libro-sub{margin-top:22px;font-size:14px;letter-spacing:.34em;text-transform:uppercase;color:rgba(255,255,255,.85)}
-.libro-hero .ctas{justify-content:flex-start;margin-top:40px}
 .pregunta{font-family:var(--font-serif);font-size:clamp(24px,2.6vw,32px);line-height:1.3;color:var(--carbon)}
 .pregunta+.pregunta{margin-top:32px;padding-top:32px;border-top:1px solid var(--linea)}
 .libro-foto img,.libro-portada img{width:100%;height:auto;display:block}
 .libro-foto img{border-radius:var(--radius-caja);box-shadow:0 24px 60px -24px rgba(0,0,0,.45)}
 .libro-portada img{max-width:420px;margin:0 auto}
-.libro-destacado{font-family:var(--font-serif);font-style:italic;font-size:clamp(22px,2.4vw,28px);line-height:1.35;color:var(--carbon)!important;border-left:3px solid var(--oro);padding-left:22px;margin-top:28px!important}
-.libro-roles{display:flex;align-items:center;gap:18px;margin-top:40px;font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.6)}
-.libro-roles b{color:var(--oro-claro);font-weight:600}
-.libro-roles i{flex:0 1 120px;height:1px;background:var(--oro);position:relative}
-.libro-roles i::after{content:"";position:absolute;right:-1px;top:-4px;border:4.5px solid transparent;border-left:7px solid var(--oro);border-right:0}
 @media (max-width:900px){
   .libro-hero{align-items:flex-end}
   .libro-hero{min-height:0;padding:calc(64px + 80vw) 0 72px}
   .libro-hero .hero-bg{background-size:200% auto;background-position:78% 64px;background-color:var(--carbon)}
   .libro-hero::before{background:linear-gradient(180deg,rgba(28,29,31,.4) 0,rgba(28,29,31,0) 130px,rgba(28,29,31,0) calc(64px + 55vw),var(--carbon) calc(64px + 90vw))}
   .libro-sub{letter-spacing:.22em;font-size:12px}
-  .libro-hero .ctas .btn{flex:1 1 auto}
   .libro-foto{max-width:460px;margin:0 auto}
-  .libro-roles{flex-wrap:wrap;gap:12px}
-}
-.libro .on-dark .reading p{color:rgba(255,255,255,.78)}
+  }
+.libro .on-dark .reading p{color:rgba(255,255,255,.82)}
+.libro .reading p{font-size:19px}
 .libro-portada img{border-radius:var(--radius-caja)}

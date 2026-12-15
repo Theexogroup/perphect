@@ -303,63 +303,49 @@ page('index.html', 'PerPHect | Redefining Business Strategy',
 </section>''')
 
 # ================= LIBRO =================
-WA_LIBRO = f'https://wa.me/{WA_NUM}?text=' + 'Hola%2C%20me%20interesa%20el%20libro%20%C2%ABEl%20Dilema%20de%20la%20Due%C3%B1itud%C2%BB%20de%20Jaime%20Men%C3%A9ndez.'
+def foto(name, alt, w, h):
+    return f'<picture><source srcset="/assets/img/{name}.webp" type="image/webp"><img src="/assets/img/{name}.jpg" alt="{alt}" width="{w}" height="{h}" loading="lazy" decoding="async"></picture>'
 
 
-def foto(name, alt, w, h, cls='', eager=False):
-    lazy = '' if eager else ' loading="lazy" decoding="async"'
-    return f'<picture><source srcset="/assets/img/{name}.webp" type="image/webp"><img{f' class="{cls}"' if cls else ''} src="/assets/img/{name}.jpg" alt="{alt}" width="{w}" height="{h}"{lazy}></picture>'
-
-
-page('libro.html', 'El Dilema de la Dueñitud · Libro de Jaime Menéndez | PerPHect',
-     'Dueñitud: el libro de Jaime Menéndez para que el fundador de una PYME pase de Dueño-CEO a Dueño-Presidente con un Consejo de Administración y la metodología GESFARO.',
-     home=True, body_class='libro', og_img='og-libro.jpg', og_alt='El Dilema de la Dueñitud, libro de Jaime Menéndez', body=f'''
-<section class="hero libro-hero" id="inicio-libro">
+page('libro.html', 'El Dilema de la Dueñitud | PerPHect',
+     '«Dueñitud» es un libro esencial que aborda el principal reto de los fundadores de PYMES: la incapacidad para delegar y soltar el control.',
+     home=True, body_class='libro', og_img='og-libro.jpg', og_alt='El Dilema de la Dueñitud', body=f'''
+<section class="hero libro-hero">
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="wrap">
     <div class="libro-hero-txt">
-      <span class="label">El libro · Jaime Menéndez</span>
       <h1><span class="t-sm">El</span> Dilema <span class="t-sm">de la</span><br>Dueñitud</h1>
       <p class="libro-sub">Dueño CEO a Dueño Presidente</p>
-      <div class="ctas"><a href="{WA_LIBRO}" class="btn btn-gold" target="_blank" rel="noopener">Quiero el libro</a><a href="#sobre-el-libro" class="btn btn-line">Conoce el libro</a></div>
     </div>
   </div>
 </section>
 
-<section class="libro-preguntas" id="sobre-el-libro">
+<section class="libro-preguntas">
   <div class="wrap split" style="align-items:center">
     <div>
       <span class="dots" aria-hidden="true"></span>
       <p class="pregunta rv">¿Eres empresario y te ha pasado que estás en una reunión de la cual debes salir para resolver problemas operativos?</p>
       <p class="pregunta rv">¿Sientes que, como dueño, estás demasiado inmerso en la ejecución de tu empresa?</p>
     </div>
-    <div class="libro-foto rv">{foto('libro-sillon', 'El libro El Dilema de la Dueñitud sobre un sillón', 769, 1024)}</div>
+    <div class="libro-foto rv">{foto('libro-sillon', 'Libro El Dilema de la Dueñitud', 769, 1024)}</div>
   </div>
 </section>
 
 <section class="marmol">
-  <div class="wrap">
-    {band('«Dueñitud»,', 'el libro')}
-    <div class="split wide" style="align-items:center">
-      <div class="libro-portada rv">{foto('libro-portada', 'Portada del libro El Dilema de la Dueñitud: Dueño CEO a Dueño Presidente, de Jaime Menéndez', 768, 837)}</div>
-      <div class="reading rv">
-        <p><b>«Dueñitud»</b> es un libro esencial que aborda el principal reto de los fundadores de PYMES: <b>la incapacidad para delegar y soltar el control.</b> Este apego a la operación lleva al estancamiento y, en muchos casos, al fracaso de las empresas.</p>
-        <p class="libro-destacado">Paradójicamente, el propio Dueño-CEO se convierte en la mayor amenaza para su negocio.</p>
-      </div>
+  <div class="wrap split wide" style="align-items:center">
+    <div class="libro-portada rv">{foto('libro-portada', 'Portada del libro El Dilema de la Dueñitud', 768, 837)}</div>
+    <div class="reading rv">
+      <p>«Dueñitud» es un libro esencial que aborda el principal reto de los fundadores de PYMES: la incapacidad para delegar y soltar el control. Este apego a la operación lleva al estancamiento y, en muchos casos, al fracaso de las empresas. Paradójicamente, el propio Dueño-CEO se convierte en la mayor amenaza para su negocio.</p>
     </div>
   </div>
 </section>
 
 <section class="on-dark">
   <div class="wrap split wide" style="align-items:center">
-    <div class="libro-foto rv">{foto('libro-pila', 'Ejemplares apilados del libro El Dilema de la Dueñitud', 769, 1024)}</div>
-    <div>
-      <h2 class="rv">De Dueño-CEO a <em>Dueño-Presidente</em></h2>
-      <div class="reading rv" style="margin-top:28px">
-        <p>El libro invita a los empresarios a hacer una transición crucial: <b style="color:#fff">graduarse de Dueño-CEO a Dueño-Presidente</b>, un rol donde el dueño deja de ser el «apagafuegos» y el principal ejecutor para enfocarse en la estrategia y la visión a largo plazo.</p>
-        <p>Para lograr esta transformación, Jaime Menéndez propone implementar un <b style="color:#fff">Consejo de Administración</b> que facilite, gestione y fortalezca las decisiones estratégicas mediante la <b style="color:#fff">metodología GESFARO.</b></p>
-      </div>
-      <div class="libro-roles rv" aria-hidden="true"><span>Dueño-CEO</span><i></i><span><b>Dueño-Presidente</b></span></div>
+    <div class="libro-foto rv">{foto('libro-pila', 'Ejemplares del libro El Dilema de la Dueñitud', 769, 1024)}</div>
+    <div class="reading rv">
+      <p>El libro invita a los empresarios a hacer una transición crucial: graduarse de Dueño-CEO a Dueño-Presidente, un rol donde el dueño deja de ser el «apagafuegos» y el principal ejecutor para enfocarse en la estrategia y la visión a largo plazo.</p>
+      <p>Para lograr esta transformación, Jaime Menéndez propone implementar un Consejo de Administración que facilite, gestione y fortalezca las decisiones estratégicas mediante la metodología GESFARO.</p>
     </div>
   </div>
 </section>
@@ -367,14 +353,11 @@ page('libro.html', 'El Dilema de la Dueñitud · Libro de Jaime Menéndez | PerP
 <section>
   <div class="wrap split" style="align-items:center">
     <div class="reading rv">
-      <p>A través de historias de empresarios como <b>Nicolás</b>, en el libro se ilustra cómo esta transformación puede liberar al dueño de la trampa de tener que asegurar la supervivencia y éxito de la empresa a largo plazo.</p>
-      <div class="box"><p class="quote" style="font-size:22px;text-align:left">«Dueñitud» no es solo un manual práctico, sino una invitación a abrazar <b>un nuevo paradigma de liderazgo</b> que garantiza no solo la supervivencia de la empresa, sino su prosperidad y crecimiento en un mundo cada vez más competitivo.</p></div>
+      <p>A través de historias de empresarios como Nicolás, en el libro se ilustra cómo esta transformación puede liberar al dueño de la trampa de tener que asegurar la supervivencia y éxito de la empresa a largo plazo. «Dueñitud» no es solo un manual práctico, sino una invitación a abrazar un nuevo paradigma de liderazgo que garantiza no solo la supervivencia de la empresa, sino su prosperidad y crecimiento en un mundo cada vez más competitivo.</p>
     </div>
-    <div class="libro-foto rv">{foto('libro-mesa', 'El libro El Dilema de la Dueñitud abierto y cerrado sobre una mesa', 769, 1024)}</div>
+    <div class="libro-foto rv">{foto('libro-mesa', 'Libro El Dilema de la Dueñitud', 769, 1024)}</div>
   </div>
-</section>
-
-<section class="cta-gold"><div class="wrap"><div><h2 class="rv">Obtén tu ejemplar de «El Dilema de la Dueñitud».</h2><p class="rv">Escríbenos y te decimos cómo conseguirlo.</p></div><a href="{WA_LIBRO}" class="btn btn-dark rv" target="_blank" rel="noopener">Quiero el libro</a></div></section>''')
+</section>''')
 
 # ================= 404 =================
 page('404.html', 'Página no encontrada | PerPHect', 'La página que buscas no existe.', '''
