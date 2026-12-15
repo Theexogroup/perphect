@@ -577,3 +577,9 @@ h2 .ooo{font-weight:inherit}
 }
 .on-dark .reading p{color:rgba(255,255,255,.78)}
 .on-dark .reading b{color:#fff}
+.seal{flex-wrap:wrap;justify-content:space-between}
+.miembro{display:flex;align-items:center;gap:18px}
+.miembro span{font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.miembro a{display:block;background:#fff;border-radius:8px;padding:8px 14px;transition:opacity .2s}
+.miembro a:hover{opacity:.88}
+.seal .miembro img{width:auto;height:64px;border-radius:0}

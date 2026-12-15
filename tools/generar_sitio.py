@@ -92,7 +92,7 @@ def page(fname, title, desc, body, home=False, extra_head='', noindex=False, og_
       <div><h5>Sitio</h5><ul><li><a href="/">Inicio</a></li>{''.join(f'<li><a href="{h}">{t}</a></li>' for h, t in SERVICIOS)}<li><a href="/libro">Libro</a></li><li><a href="/#contacto">Contacto</a></li><li><a href="{WA_LINK}" target="_blank" rel="noopener">WhatsApp {WA_DISPLAY}</a></li></ul></div>
       <div><h5>Oficinas</h5><div class="addr"><div><b>CDMX</b><p>{CDMX}</p></div><div><b>Dallas</b><p>{DAL}</p></div></div></div>
     </div>
-    <div class="seal"><img src="/assets/img/sello-mx-us.png" alt="Sello binacional México y Estados Unidos" width="150" height="48" loading="lazy"></div>
+    <div class="seal"><img src="/assets/img/sello-mx-us.png" alt="Sello binacional México y Estados Unidos" width="150" height="48" loading="lazy"><div class="miembro"><span>Miembro de:</span><a href="https://www.theexogroup.com" target="_blank" rel="noopener" aria-label="EXO Group, 10 años"><img src="/assets/logos/exo-group-10-anos.svg" alt="EXO Group · 10 años" width="236" height="172" loading="lazy"></a></div></div>
     <div class="fbottom"><div><p>© <span id="yr">2026</span> PerPHect®. Todos los derechos reservados.</p><div class="fbottom-links" style="margin-top:10px"><a href="aviso-privacidad.html">Aviso de privacidad</a><button type="button" data-cookie-settings>Configurar cookies</button></div></div></div>
   </div>
 </footer>
