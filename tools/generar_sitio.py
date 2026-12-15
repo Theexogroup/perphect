@@ -25,7 +25,7 @@ IG_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-widt
 LI_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.83v1.54h.05c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.67 4.8 6.13V21h-4v-4.98c0-1.19-.02-2.72-1.66-2.72-1.66 0-1.91 1.3-1.91 2.63V21h-4z"/></svg>'
 SOCIAL = f'<div class="social"><a href="{IG}" target="_blank" rel="noopener" aria-label="Instagram de PerPHect">{IG_SVG}</a><a href="{LI}" target="_blank" rel="noopener" aria-label="LinkedIn de PerPHect">{LI_SVG}</a><a href="{FB}" target="_blank" rel="noopener" aria-label="Facebook de PerPHect">{FB_SVG}</a></div>'
 
-NAV = [('/#inicio', 'Inicio'), ('/#consejero', 'El Consejero'), ('/#estructura', 'Estructura'), ('/#innovacion', 'Innovación')]
+NAV = [('/#inicio', 'Inicio'), ('/#consejero', 'El Consejero'), ('/#estructura', 'Estructura'), ('/#innovacion', 'Innovación'), ('/libro', 'Libro')]
 FONTS = '<link rel="preload" href="/assets/fonts/luiss-sans-regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/luiss-serif-regular.woff2" as="font" type="font/woff2" crossorigin>'
 
 
@@ -33,8 +33,10 @@ def url(fname):
     return DOM + '/' + ('' if fname == 'index.html' else fname.replace('.html', ''))
 
 
-def page(fname, title, desc, body, home=False, extra_head='', noindex=False):
-    links = ''.join(f'<a href="{h}">{t}</a>' for h, t in NAV)
+def page(fname, title, desc, body, home=False, extra_head='', noindex=False, og_img='og-perphect.png', og_w=1200, og_h=630, og_alt='PerPHect · Redefining Business Strategy', body_class=''):
+    here = '/' + fname.replace('.html', '')
+    links = ''.join(f'<a href="{h}" class="active" aria-current="page">{t}</a>' if h == here else f'<a href="{h}">{t}</a>' for h, t in NAV)
+    classes = ' '.join(c for c in ['home' if home else '', body_class] if c)
     cta_active = ''
     wa = f'<a class="wa" href="{WA_LINK}" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">{WA_SVG}<span>WhatsApp</span></a>' if WA_LINK else ''
     html = f'''<!doctype html>
@@ -50,10 +52,10 @@ def page(fname, title, desc, body, home=False, extra_head='', noindex=False):
 <meta property="og:locale" content="es_MX">
 <meta property="og:site_name" content="PerPHect">
 <meta property="og:url" content="{url(fname)}">
-<meta property="og:image" content="{DOM}/assets/img/og-perphect.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="PerPHect · Redefining Business Strategy">
+<meta property="og:image" content="{DOM}/assets/img/{og_img}">
+<meta property="og:image:width" content="{og_w}">
+<meta property="og:image:height" content="{og_h}">
+<meta property="og:image:alt" content="{og_alt}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1C1D1F">
 <link rel="canonical" href="{url(fname)}">{'<meta name="robots" content="noindex,follow">' if noindex else ''}
@@ -63,7 +65,7 @@ def page(fname, title, desc, body, home=False, extra_head='', noindex=False):
 {FONTS}
 <link rel="stylesheet" href="/assets/css/styles.css?v={_v('assets/css/styles.css')}">{extra_head}
 </head>
-<body{' class="home"' if home else ''}>
+<body{f' class="{classes}"' if classes else ''}>
 <header>
   <div class="wrap nav">
     <a class="brand" href="/" aria-label="PerPHect, inicio"><img class="dark" src="/assets/logos/perphect-color.svg" alt="PerPHect · Redefining Business Strategy" width="210" height="72"><img class="light" src="/assets/logos/perphect-blanco.svg" alt="PerPHect · Redefining Business Strategy" width="210" height="72"></a>
@@ -300,6 +302,80 @@ page('index.html', 'PerPHect | Redefining Business Strategy',
   </div>
 </section>''')
 
+# ================= LIBRO =================
+WA_LIBRO = f'https://wa.me/{WA_NUM}?text=' + 'Hola%2C%20me%20interesa%20el%20libro%20%C2%ABEl%20Dilema%20de%20la%20Due%C3%B1itud%C2%BB%20de%20Jaime%20Men%C3%A9ndez.'
+
+
+def foto(name, alt, w, h, cls='', eager=False):
+    lazy = '' if eager else ' loading="lazy" decoding="async"'
+    return f'<picture><source srcset="/assets/img/{name}.webp" type="image/webp"><img{f' class="{cls}"' if cls else ''} src="/assets/img/{name}.jpg" alt="{alt}" width="{w}" height="{h}"{lazy}></picture>'
+
+
+page('libro.html', 'El Dilema de la Dueñitud · Libro de Jaime Menéndez | PerPHect',
+     'Dueñitud: el libro de Jaime Menéndez para que el fundador de una PYME pase de Dueño-CEO a Dueño-Presidente con un Consejo de Administración y la metodología GESFARO.',
+     home=True, body_class='libro', og_img='og-libro.jpg', og_alt='El Dilema de la Dueñitud, libro de Jaime Menéndez', body=f'''
+<section class="hero libro-hero" id="inicio-libro">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="libro-hero-txt">
+      <span class="label">El libro · Jaime Menéndez</span>
+      <h1><span class="t-sm">El</span> Dilema <span class="t-sm">de la</span><br>Dueñitud</h1>
+      <p class="libro-sub">Dueño CEO a Dueño Presidente</p>
+      <div class="ctas"><a href="{WA_LIBRO}" class="btn btn-gold" target="_blank" rel="noopener">Quiero el libro</a><a href="#sobre-el-libro" class="btn btn-line">Conoce el libro</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="libro-preguntas" id="sobre-el-libro">
+  <div class="wrap split" style="align-items:center">
+    <div>
+      <span class="dots" aria-hidden="true"></span>
+      <p class="pregunta rv">¿Eres empresario y te ha pasado que estás en una reunión de la cual debes salir para resolver problemas operativos?</p>
+      <p class="pregunta rv">¿Sientes que, como dueño, estás demasiado inmerso en la ejecución de tu empresa?</p>
+    </div>
+    <div class="libro-foto rv">{foto('libro-sillon', 'El libro El Dilema de la Dueñitud sobre un sillón', 769, 1024)}</div>
+  </div>
+</section>
+
+<section class="marmol">
+  <div class="wrap">
+    {band('«Dueñitud»,', 'el libro')}
+    <div class="split wide" style="align-items:center">
+      <div class="libro-portada rv">{foto('libro-portada', 'Portada del libro El Dilema de la Dueñitud: Dueño CEO a Dueño Presidente, de Jaime Menéndez', 768, 837)}</div>
+      <div class="reading rv">
+        <p><b>«Dueñitud»</b> es un libro esencial que aborda el principal reto de los fundadores de PYMES: <b>la incapacidad para delegar y soltar el control.</b> Este apego a la operación lleva al estancamiento y, en muchos casos, al fracaso de las empresas.</p>
+        <p class="libro-destacado">Paradójicamente, el propio Dueño-CEO se convierte en la mayor amenaza para su negocio.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="on-dark">
+  <div class="wrap split wide" style="align-items:center">
+    <div class="libro-foto rv">{foto('libro-pila', 'Ejemplares apilados del libro El Dilema de la Dueñitud', 769, 1024)}</div>
+    <div>
+      <h2 class="rv">De Dueño-CEO a <em>Dueño-Presidente</em></h2>
+      <div class="reading rv" style="margin-top:28px">
+        <p>El libro invita a los empresarios a hacer una transición crucial: <b style="color:#fff">graduarse de Dueño-CEO a Dueño-Presidente</b>, un rol donde el dueño deja de ser el «apagafuegos» y el principal ejecutor para enfocarse en la estrategia y la visión a largo plazo.</p>
+        <p>Para lograr esta transformación, Jaime Menéndez propone implementar un <b style="color:#fff">Consejo de Administración</b> que facilite, gestione y fortalezca las decisiones estratégicas mediante la <b style="color:#fff">metodología GESFARO.</b></p>
+      </div>
+      <div class="libro-roles rv" aria-hidden="true"><span>Dueño-CEO</span><i></i><span><b>Dueño-Presidente</b></span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap split" style="align-items:center">
+    <div class="reading rv">
+      <p>A través de historias de empresarios como <b>Nicolás</b>, en el libro se ilustra cómo esta transformación puede liberar al dueño de la trampa de tener que asegurar la supervivencia y éxito de la empresa a largo plazo.</p>
+      <div class="box"><p class="quote" style="font-size:22px;text-align:left">«Dueñitud» no es solo un manual práctico, sino una invitación a abrazar <b>un nuevo paradigma de liderazgo</b> que garantiza no solo la supervivencia de la empresa, sino su prosperidad y crecimiento en un mundo cada vez más competitivo.</p></div>
+    </div>
+    <div class="libro-foto rv">{foto('libro-mesa', 'El libro El Dilema de la Dueñitud abierto y cerrado sobre una mesa', 769, 1024)}</div>
+  </div>
+</section>
+
+<section class="cta-gold"><div class="wrap"><div><h2 class="rv">Obtén tu ejemplar de «El Dilema de la Dueñitud».</h2><p class="rv">Escríbenos y te decimos cómo conseguirlo.</p></div><a href="{WA_LIBRO}" class="btn btn-dark rv" target="_blank" rel="noopener">Quiero el libro</a></div></section>''')
+
 # ================= 404 =================
 page('404.html', 'Página no encontrada | PerPHect', 'La página que buscas no existe.', '''
 <section class="hero err404">
@@ -342,6 +418,6 @@ page('gracias.html', 'Gracias | PerPHect', 'Recibimos tu solicitud.', '''
 </section>''', noindex=True)
 
 # sitemap
-pages = ['index.html', 'aviso-privacidad.html']
+pages = ['index.html', 'libro.html', 'aviso-privacidad.html']
 open(ROOT + 'sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{url(p)}</loc></url>\n' for p in pages) + '</urlset>\n')
 print('ok')
