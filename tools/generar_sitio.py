@@ -25,7 +25,8 @@ IG_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-widt
 LI_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.83v1.54h.05c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.67 4.8 6.13V21h-4v-4.98c0-1.19-.02-2.72-1.66-2.72-1.66 0-1.91 1.3-1.91 2.63V21h-4z"/></svg>'
 SOCIAL = f'<div class="social"><a href="{IG}" target="_blank" rel="noopener" aria-label="Instagram de PerPHect">{IG_SVG}</a><a href="{LI}" target="_blank" rel="noopener" aria-label="LinkedIn de PerPHect">{LI_SVG}</a><a href="{FB}" target="_blank" rel="noopener" aria-label="Facebook de PerPHect">{FB_SVG}</a></div>'
 
-NAV = [('/#inicio', 'Inicio'), ('/#consejero', 'El Consejero'), ('/#estructura', 'Estructura'), ('/#innovacion', 'Innovación'), ('/libro', 'Libro')]
+SERVICIOS = [('/dueno-ceo-a-dueno-presidente', 'Dueño CEO a Dueño Presidente'), ('/estructura-corporativa', 'Estructura Corporativa'), ('/one-on-one', 'One On One'), ('/phamily-office', 'PHamily Office')]
+NAV = [('/', 'Inicio'), ('servicios', 'Servicios'), ('/libro', 'Libro')]
 FONTS = '<link rel="preload" href="/assets/fonts/luiss-sans-regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/luiss-serif-regular.woff2" as="font" type="font/woff2" crossorigin>'
 
 
@@ -34,8 +35,16 @@ def url(fname):
 
 
 def page(fname, title, desc, body, home=False, extra_head='', noindex=False, og_img='og-perphect.png', og_w=1200, og_h=630, og_alt='PerPHect · Redefining Business Strategy', body_class=''):
-    here = '/' + fname.replace('.html', '')
-    links = ''.join(f'<a href="{h}" class="active" aria-current="page">{t}</a>' if h == here else f'<a href="{h}">{t}</a>' for h, t in NAV)
+    here = '/' if fname == 'index.html' else '/' + fname.replace('.html', '')
+    def lk(h, t):
+        return f'<a href="{h}" class="active" aria-current="page">{t}</a>' if h == here else f'<a href="{h}">{t}</a>'
+    def item(h, t):
+        if h != 'servicios':
+            return lk(h, t)
+        on = any(sh == here for sh, _ in SERVICIOS)
+        subs = ''.join(lk(sh, st) for sh, st in SERVICIOS)
+        return f'<div class="has-sub"><button type="button" class="sub-toggle{" active" if on else ""}" aria-expanded="false" aria-controls="sub-servicios">{t}<i aria-hidden="true"></i></button><div class="submenu" id="sub-servicios">{subs}</div></div>'
+    links = ''.join(item(h, t) for h, t in NAV)
     classes = ' '.join(c for c in ['home' if home else '', body_class] if c)
     cta_active = ''
     wa = f'<a class="wa" href="{WA_LINK}" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">{WA_SVG}<span>WhatsApp</span></a>' if WA_LINK else ''
@@ -80,7 +89,7 @@ def page(fname, title, desc, body, home=False, extra_head='', noindex=False, og_
   <div class="wrap">
     <div class="fgrid">
       <div class="fl"><img class="flogo" src="/assets/logos/perphect-blanco.svg" alt="PerPHect · Redefining Business Strategy" width="220" height="75" loading="lazy">{SOCIAL}</div>
-      <div><h5>Sitio</h5><ul>{''.join(f'<li><a href="{h}">{t}</a></li>' for h, t in NAV[1:])}<li><a href="/#contacto">Contacto</a></li><li><a href="{WA_LINK}" target="_blank" rel="noopener">WhatsApp {WA_DISPLAY}</a></li></ul></div>
+      <div><h5>Sitio</h5><ul><li><a href="/">Inicio</a></li>{''.join(f'<li><a href="{h}">{t}</a></li>' for h, t in SERVICIOS)}<li><a href="/libro">Libro</a></li><li><a href="/#contacto">Contacto</a></li><li><a href="{WA_LINK}" target="_blank" rel="noopener">WhatsApp {WA_DISPLAY}</a></li></ul></div>
       <div><h5>Oficinas</h5><div class="addr"><div><b>CDMX</b><p>{CDMX}</p></div><div><b>Dallas</b><p>{DAL}</p></div></div></div>
     </div>
     <div class="seal"><img src="/assets/img/sello-mx-us.png" alt="Sello binacional México y Estados Unidos" width="150" height="48" loading="lazy"></div>
@@ -302,6 +311,275 @@ page('index.html', 'PerPHect | Redefining Business Strategy',
   </div>
 </section>''')
 
+# ================= SERVICIOS =================
+def svc_head(title, icon, w, h, sub=''):
+    return f'''<section class="svc-head dark-marble">
+  <div class="wrap">
+    <div class="svc-head-txt">
+      <span class="dots" aria-hidden="true"></span>
+      <span class="label">Servicios</span>
+      <h1>{title}</h1>{f'<p class="svc-sub">{sub}</p>' if sub else ''}
+    </div>
+    <div class="svc-icon"><img src="/assets/img/servicios/{icon}.png" alt="" width="{w}" height="{h}"></div>
+  </div>
+</section>'''
+
+
+PROPUESTA_VALOR = '''<section class="marmol">
+  <div class="wrap">
+    <div class="pv rv">
+      <h2 class="pv-title"><em>Propuesta</em><br><em class="oro">de valor</em></h2>
+      <div class="box pv-box">
+        <div class="reading">
+          <p><b>PerPHect</b> acompaña a dueños de empresas a <b>preservar, crecer y trascender</b> su patrimonio (ya sea en forma de empresa, liquidez u otros activos) mediante una <b>estructura corporativa sólida, gobernanza efectiva y visión estratégica de largo plazo.</b></p>
+          <p>Nuestra diferencia clave: <b>somos empresarios consultando empresarios.</b> Entendemos tus retos y aspiraciones porque los hemos vivido desde el mismo ángulo de visión. Esto nos permite hablar tu idioma, priorizar lo que importa y diseñar soluciones prácticas que funcionan en el mundo real.</p>
+          <p>Mantenemos una filosofía de <b>agresividad positiva:</b> vemos la oportunidad y no la dejamos pasar, siempre actuando con justicia y diligencia. Tenemos un interés genuino en el éxito de cada proyecto y de cada cliente, con <b>baja tolerancia al fracaso personal.</b></p>
+          <p>Estamos comprometidos en evitar el <b>costo de oportunidad,</b> ofreciendo:</p>
+        </div>
+        <ul class="benefits">
+          <li><span><b>Gobernanza corporativa</b> robusta y funcional, que asegura decisiones estratégicas claras y ejecutables.</span></li>
+          <li><span><b>Consejeros con experiencia comprobada,</b> que se mantienen a la vanguardia para aportar valor e innovación.</span></li>
+        </ul>
+        <div class="reading" style="margin-top:22px"><p>Nuestra <b>independencia, objetividad y experiencia</b> aseguran resultados que trascienden.</p></div>
+      </div>
+    </div>
+  </div>
+</section>'''
+
+
+def organo(n, title, items):
+    lis = ''.join(f'<li><span>{i}</span></li>' for i in items)
+    return f'<div class="organo rv"><span class="n">{n}.</span><h3>{title}</h3><ul class="benefits">{lis}</ul></div>'
+
+
+# ---- 1. Dueño CEO a Dueño Presidente ----
+page('dueno-ceo-a-dueno-presidente.html', 'Dueño CEO a Dueño Presidente | PerPHect',
+     'Nuestro objetivo es transformar al Dueño-CEO, atrapado en la operación, en un Dueño-Presidente, enfocado en la visión, el crecimiento y el legado.',
+     body_class='servicio', body=svc_head('Dueño CEO<br>a Dueño Presidente', 'icon-dueno-presidente', 388, 388, 'Implementación de <b>GESFARO</b>') + f'''
+
+<section>
+  <div class="wrap">
+    <div class="reading rv" style="max-width:860px">
+      <p>En PerPHect creemos que la transformación de una empresa empieza con la evolución de su dueño. Nuestro objetivo es transformar al <b>Dueño-CEO</b>, atrapado en la operación, en un <b>Dueño-Presidente</b>, enfocado en la visión, el crecimiento y el legado.</p>
+    </div>
+    <div class="versus">
+      <div class="rv"><p>Ser CEO implica dirigir la operación diaria, apagar fuegos y estar inmerso en la ejecución.</p></div>
+      <div class="rv"><p>Ser presidente significa <b>definir el rumbo</b>, proteger el patrimonio, abrir mercados y construir una empresa preparada para trascender generaciones. Es dejar de “hacer” para pasar a “hacer que las cosas sucedan”, asegurando que las decisiones estratégicas se tomen desde una posición de liderazgo y no desde la urgencia.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="marmol">
+  <div class="wrap">
+    {band('HapPHen ·', 'Estrategias in convencionales')}
+    <p class="svc-tag rv">Nuestro estilo es poco convencional:</p>
+    <div class="reading rv" style="max-width:860px">
+      <p>Buscamos romper esquemas tradicionales para lograr resultados de forma vanguardista e innovadora. No imponemos un molde rígido, sino que diseñamos estrategias vivas, adaptadas al momento que vive tu empresa, al sector en el que compite y a las oportunidades que detectamos.</p>
+      <p>Trabajamos de la mano con el dueño y el equipo directivo para construir un plan que no solo responda a la situación actual, sino que anticipe escenarios futuros. Creemos en estrategias que evolucionan con el tiempo, que integran innovación, análisis y acción concreta.</p>
+      <p>Uno de los pasos centrales tras el diagnóstico es la <b>estructuración de órganos de gobierno</b>, porque entendemos que una empresa sólida no depende únicamente de la visión de su dueño. Necesita un sistema ordenado que garantice continuidad, transparencia y decisiones bien fundamentadas. Este es el punto donde las <b>ideas se transforman en estructura y la estructura en resultados.</b></p>
+    </div>
+  </div>
+</section>
+
+<section class="on-dark">
+  <div class="wrap">
+    <h2 class="rv">GESFARO como columna vertebral</h2>
+    <div class="reading rv" style="margin-top:28px;max-width:860px">
+      <p><b style="color:#fff">GESFARO</b> significa <b style="color:#fff">Gestionar, Facilitar y Robustecer.</b> Es la actividad de todos los consejeros que, sin ser responsables de la ejecución, aseguran que la estrategia se diseñe, se supervise y se ejecute de forma alineada a la visión de largo plazo.</p>
+      <p>La metodología GESFARO organiza los <b style="color:#fff">órganos de gobierno</b> para que cada uno cumpla con su papel y exista un flujo claro de responsabilidades y decisiones:</p>
+    </div>
+    <div class="organos">
+      {organo(1, 'Asamblea de accionistas', ['Es el órgano máximo de decisión. Define directrices estratégicas que rebasan las facultades del Consejo de Administración.', 'Aprueba reformas estatutarias, aumentos de capital, fusiones o adquisiciones.', 'Recibe informes del Consejo y valida los grandes proyectos de la empresa.'])}
+      {organo(2, 'Consejo de Administración', ['Representa los intereses de los accionistas, supervisa la gestión y toma decisiones estratégicas.', 'Define misión, visión y objetivos de largo plazo.', 'Convoca y coordina el trabajo de los comités, asegurando que sus propuestas pasen por el proceso de Presentación, Discusión y Aprobación <b>(PDA).</b>'])}
+      {organo(3, 'Comités', ['Grupos de trabajo donde el presidente y los miembros correspondientes diseñan la <b>EPP</b> (Estrategia, Política y Proceso) de cada departamento.', 'Su función es analizar, profundizar y estructurar propuestas que serán presentadas al Consejo de Administración para su discusión y eventual aprobación.', 'Operan con enfoque en resultados, con roles claros y seguimiento puntual de los acuerdos tomados.'])}
+      {organo(4, 'Direcciones de la empresa', ['Son las responsables de la ejecución operativa.', 'Convierten la estrategia en acciones concretas, con objetivos medibles y tiempos definidos.', 'Cada dirección reporta avances y resultados al Consejo.'])}
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="box rv" style="margin-top:0">
+      <h2 class="svc-h3">Family Office: la visión integral del patrimonio</h2>
+      <div class="reading" style="max-width:none">
+        <p>En empresas familiares o con un alto nivel patrimonial, la estructura de gobierno puede integrarse dentro de un <b>Family Office:</b> una entidad privada que gestiona el patrimonio y proporciona dirección integral.</p>
+        <p>Incluye planificación sucesoria, gestión de inversiones, optimización fiscal y coordinación de activos empresariales y personales.</p>
+        <p>Un Family Office bien diseñado protege y multiplica la riqueza familiar a lo largo de generaciones, garantizando que las decisiones empresariales y patrimoniales estén alineadas. Así, el Dueño-Presidente no solo lidera una empresa sólida, sino que también preserva el legado familiar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="svc-gold">
+  <div class="wrap">
+    <h2 class="rv svc-caps">El impacto de la transformación</h2>
+    <p class="rv" style="margin-top:22px">Al pasar de CEO a Presidente, el dueño logra:</p>
+    <ul class="dash rv">
+      <li>Salir de la operación y concentrarse en la estrategia y el crecimiento a largo plazo.</li>
+      <li>Fortalecer la gobernanza mediante roles y procesos claramente definidos.</li>
+      <li>Garantizar que las decisiones estratégicas estén respaldadas por información precisa y análisis especializado.</li>
+      <li>Alinear la gestión de la empresa con la visión y los objetivos establecidos por los órganos de gobierno.</li>
+      <li>Preparar a la organización para una sucesión ordenada, asegurando la continuidad del liderazgo y del patrimonio.</li>
+    </ul>
+    <p class="rv" style="margin-top:32px;max-width:900px"><b>El resultado:</b> un modelo de liderazgo que no depende de una sola persona, sino de un sistema sólido, capaz de adaptarse a los cambios del mercado y aprovechar las oportunidades. El Dueño-Presidente se convierte en arquitecto del futuro, con un gobierno corporativo que protege el patrimonio, asegura la sucesión y fortalece la empresa para enfrentar cualquier desafío.</p>
+  </div>
+</section>
+
+{PROPUESTA_VALOR}''')
+
+
+# ---- 2. Estructura Corporativa ----
+def objetivo(n, title, diag, impl):
+    d = ''.join(f'<li><span>{i}</span></li>' for i in diag)
+    m = ''.join(f'<li><span>{i}</span></li>' for i in impl)
+    return f'''<div class="objetivo rv">
+      <h3><span class="n">{n}.</span> {title}</h3>
+      <div class="obj-cols">
+        <div><span class="obj-lbl">Diagnóstico</span><ul class="benefits">{d}</ul></div>
+        <div><span class="obj-lbl">Implementación</span><ul class="benefits">{m}</ul></div>
+      </div>
+    </div>'''
+
+
+page('estructura-corporativa.html', 'Estructura Corporativa | PerPHect',
+     'Realizamos un check up corporativo de cada entidad y sus vinculaciones, evaluando su organización, funciones e interrelaciones.',
+     body_class='servicio', body=svc_head('Estructura<br>Corporativa', 'icon-estructura', 530, 370) + f'''
+
+<section>
+  <div class="wrap">
+    <div class="reading rv" style="max-width:860px">
+      <p class="svc-lead">Realizamos un check up corporativo de cada entidad y sus vinculaciones, evaluando su organización, funciones e interrelaciones. A partir de este análisis, definimos la estructura óptima para garantizar eficiencia, transparencia y cohesión.</p>
+    </div>
+  </div>
+</section>
+
+<section class="marmol">
+  <div class="wrap">
+    {band('Objetivos', 'clave')}
+    <div class="objetivos">
+      {objetivo(1, 'Patrimonial y de gobierno corporativo', ['Determinar si la sociedad es de nueva creación o tiene trayectoria.', 'En qué etapa de desarrollo se encuentra.', 'Conocer la participación y responsabilidades de cada socio.'], ['Desarrollar un manual de buenas prácticas y protocolos de toma de decisiones.', 'Diseñar planes de sucesión de liderazgo y mecanismos claros de entrada o salida de socios.'])}
+      {objetivo(2, 'Optimización integral de la organización', ['Identificar las actividades económicas.', 'Conocer interacción entre las unidades de negocio en áreas clave: operaciones, administración y comercial, a nivel interno y externo.', 'Entender los flujos financieros para conocer el tipo de estructura corporativa que requieren.'], ['Definir <b>EPP:</b> Estrategias Políticas y Procesos de cada una de las actividades económicas a nivel interno y externo.', 'Participación de la holding en las actividades económicas.'])}
+      {objetivo(3, 'Gobernanza y toma de decisiones', ['Conocer las entidades fiscales con las que operan las diferentes actividades económicas.', 'Identificar el patrimonio para separarlo de las actividades económicas.'], ['Definir los órganos de gobierno de la sociedad (asamblea, consejo, comités).', 'Definir la estructura de holdings y empresas necesarias para blindar el patrimonio y asegurar su gobernanza en el paso de las generaciones.', 'Establecer protocolos para la aprobación de decisiones estratégicas y operativas.', 'Crear los acuerdos entre accionistas que permitan una adecuada gobernanza y prevengan desacuerdos entre socios y/o empleados.', 'Documentar políticas de comunicación interna y rendición de cuentas.', 'Implementar un calendario corporativo de seguimiento y evaluación.'])}
+      {objetivo(4, 'Fiscal', ['Conocer políticas fiscales de las empresas.'], ['Determinar cuántas entidades fiscales son necesarias para protección de patrimonio y optimización fiscal entre las unidades económicas.', 'Establecer políticas y procesos para el manejo fiscal entre empresas, considerando procesos de desinversión.'])}
+    </div>
+  </div>
+</section>
+
+<section class="on-dark">
+  <div class="wrap">
+    <h2 class="rv svc-caps">Resultado final</h2>
+    <p class="rv svc-result">Un <b style="color:#fff">Manual Estratégico de Gobernanza Corporativa</b> que regule la distribución de recursos, las facultades, la toma de decisiones y la estrategia fiscal, garantizando estabilidad, transparencia y crecimiento sostenible en el tiempo, tanto para sociedades familiares como para asociaciones entre socios sin parentesco.</p>
+  </div>
+</section>
+
+{PROPUESTA_VALOR}''')
+
+
+# ---- 3. One On One ----
+OOO = '<span class="ooo">ONE-ON-ONE</span>'
+page('one-on-one.html', 'One On One | PerPHect',
+     'ONE-ON-ONE es un servicio creado para empresarios que enfrentan un reto puntual y que requieren una solución concreta en el corto plazo.',
+     body_class='servicio', body=svc_head('One On One', 'icon-one-on-one', 472, 337) + f'''
+
+<section>
+  <div class="wrap">
+    <div class="reading rv" style="max-width:860px">
+      <p>{OOO} es un servicio creado para empresarios que enfrentan un reto puntual y que requieren una <b>solución concreta en el corto plazo.</b> Reconocemos que no todas las empresas ni todos los líderes están listos para iniciar un proceso de institucionalización completo; {OOO} se convierte en ese paso previo, una alternativa que permite <b>experimentar el valor de la consejería estratégica</b> sin comprometerse a un modelo mayor.</p>
+      <p>En la práctica, {OOO} representa una respuesta clara y estructurada a lo que el empresario había solicitado. No se trata de desplegar una transformación integral, sino de resolver el problema inmediato con visión, experiencia y estrategia. Al hacerlo, evita que el costo de oportunidad <b>—ese enemigo silencioso que drena valor al no actuar a tiempo—</b> continúe afectando la empresa.</p>
+      <p>El servicio brinda acceso directo a la metodología PerPHect y al respaldo de la Comisión de Análisis, enfocándose en convertir la <b>necesidad puntual en una acción definida.</b> Muchas buenas ideas suelen quedarse en papel por falta de estructura, y es aquí donde {OOO} marca la diferencia: transforma la idea en ejecución, dando forma al proyecto que el empresario no podía dejar pasar.</p>
+      <p>Además, ofrece el beneficio de trabajar junto a un consejero que realmente suma valor, de esos “más uno” que influyen en la toma de decisiones y en la confianza del empresario. Esto no sólo resuelve el reto inmediato, sino que también prepara el terreno para futuros pasos, cuando el empresario decida avanzar hacia una estructura más robusta.</p>
+    </div>
+  </div>
+</section>
+
+<section class="on-dark">
+  <div class="wrap">
+    <h2 class="rv">Beneficios de <span class="ooo">ONE-ON-ONE</span></h2>
+    <ul class="benefits ben-dark rv">
+      <li><span><b>Flexibilidad:</b> el acompañamiento se diseña a la medida de la situación concreta.</span></li>
+      <li><span><b>Acceso</b> a la metodología PerPHect y al respaldo de la Comisión de Análisis.</span></li>
+      <li><span><b>Solución de problemas reales:</b> se atiende exactamente el tema que originó la necesidad del servicio.</span></li>
+      <li><span><b>Prevención del costo de oportunidad:</b> garantiza que la oportunidad no se pierda por falta de acción.</span></li>
+      <li><span><b>Un paso previo a la institucionalización:</b> permite al empresario conocer el valor de la estructura sin comprometerse aún a un proceso mayor.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="box quote-box rv" style="margin-top:0"><p style="font-size:19px;color:var(--suave)">En conclusión, {OOO} es un servicio diseñado para dar solución a lo que el empresario había pedido, ofreciendo resultados inmediatos y preparando la base para un proceso de crecimiento más formal en el futuro. Es un acompañamiento estratégico que responde al presente y abre camino al mañana.</p></div>
+  </div>
+</section>
+
+{PROPUESTA_VALOR}''')
+
+
+# ---- 4. PHamily Office ----
+page('phamily-office.html', 'PHamily Office | PerPHect',
+     'Un Family Office es una figura dedicada a gestionar de forma integral el patrimonio de un único grupo familiar.',
+     body_class='servicio', body=svc_head('PHamily Office', 'icon-phamily', 506, 372) + f'''
+
+<section>
+  <div class="wrap split" style="gap:64px">
+    <div class="rv">
+      <h2 class="svc-caps">Definición general</h2>
+      <div class="reading" style="margin-top:24px">
+        <p>Un Family Office es una figura dedicada a gestionar de forma integral el patrimonio de un único grupo familiar. Su alcance incluye inversiones financieras, inmobiliarias, empresariales, sucesión y planificación global. Hoy en día, un Family Office desempeña un papel cada vez más importante a la hora de ayudar a las familias a supervisar y gestionar su patrimonio.</p>
+        <p>En el devenir normal de una familia empresaria se generan excedentes de liquidez y activos que, con el paso del tiempo, adquieren un tamaño considerable. La familia puede entonces constituir un Family Office con estos activos independientes y decidir gestionarlos <b>de manera profesional.</b></p>
+      </div>
+    </div>
+    <div class="rv">
+      <h2 class="svc-caps">Patrimonio mínimo</h2>
+      <div class="reading" style="margin-top:24px">
+        <p>Aunque suele asociarse a familias con patrimonios muy elevados, lo fundamental no es la cantidad inicial, sino <b>la filosofía de orden, estructura y administración</b> para proteger, gestionar e incrementar el patrimonio familiar. No se trata únicamente de acumular activos, sino de instaurar desde el inicio un sistema que asegure continuidad y crecimiento a través de estrategias claras y de largo plazo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="on-dark">
+  <div class="wrap">
+    <h2 class="rv svc-caps">Capitales centrales</h2>
+    <p class="rv" style="margin-top:22px;max-width:860px">Los integrantes del Family Office deberán aportar valor en alguno de los tres capitales centrales, cuya combinación fortalece la preservación y evolución patrimonial:</p>
+    <div class="capitales">
+      <div class="rv"><img src="/assets/img/servicios/icon-capital-intelectual.png" alt="" width="249" height="249" loading="lazy"><span>Capital intelectual</span></div>
+      <div class="rv"><img src="/assets/img/servicios/icon-capital-relacional.png" alt="" width="249" height="249" loading="lazy"><span>Capital relacional</span></div>
+      <div class="rv"><img src="/assets/img/servicios/icon-capital-economico.png" alt="" width="249" height="249" loading="lazy"><span>Capital económico</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="marmol">
+  <div class="wrap">
+    <div class="box quote-box rv" style="margin-top:0">
+      <h2 class="svc-caps" style="text-align:center">Filosofía central</h2>
+      <p class="quote" style="margin-top:20px">El propósito fundamental de un Family Office es <b>proteger, preservar y hacer crecer</b> el patrimonio familiar.</p>
+      <p style="text-align:center;color:var(--suave);margin-top:18px">Esto implica no sólo mantener el valor existente, sino también impulsar su crecimiento y garantizar su transmisión entre generaciones.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    {band('Enfoque', 'PerPHect')}
+    <div class="reading rv" style="max-width:860px">
+      <p>El enfoque PerPHect amplía la visión tradicional de un Family Office al proponer no solo la preservación del patrimonio, sino también <b>continuar, incrementar y rediseñar la creación de riqueza.</b></p>
+      <p>Este marco impulsa a las familias a evolucionar hacia nuevas oportunidades de inversión y expansión.</p>
+    </div>
+    <div class="enfoque rv" aria-label="Continuar, incrementar y rediseñar la creación de riqueza">
+      <span>Continuar</span><i aria-hidden="true"></i><span>Incrementar</span><i aria-hidden="true"></i><span>Rediseñar la creación de riqueza</span>
+    </div>
+  </div>
+</section>
+
+<section class="on-dark">
+  <div class="wrap">
+    <h2 class="rv">Planeación Activa Patrimonial <em>(PAP)</em></h2>
+    <p class="rv" style="margin-top:26px;max-width:860px;font-size:19px">Un Family Office busca preservar y acrecentar el patrimonio, ofreciendo estructura, profesionalización y visión estratégica para la creación y expansión de riqueza entre generaciones, es un modelo que acompaña a la filosofía central del Family Office y refuerza la visión de expansión del patrimonio familiar.</p>
+  </div>
+</section>''')
+
+
 # ================= LIBRO =================
 def foto(name, alt, w, h):
     return f'<picture><source srcset="/assets/img/{name}.webp" type="image/webp"><img src="/assets/img/{name}.jpg" alt="{alt}" width="{w}" height="{h}" loading="lazy" decoding="async"></picture>'
@@ -401,6 +679,6 @@ page('gracias.html', 'Gracias | PerPHect', 'Recibimos tu solicitud.', '''
 </section>''', noindex=True)
 
 # sitemap
-pages = ['index.html', 'libro.html', 'aviso-privacidad.html']
+pages = ['index.html'] + [h.lstrip('/') + '.html' for h, _ in SERVICIOS] + ['libro.html', 'aviso-privacidad.html']
 open(ROOT + 'sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{url(p)}</loc></url>\n' for p in pages) + '</urlset>\n')
 print('ok')

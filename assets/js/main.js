@@ -20,6 +20,15 @@ document.addEventListener('DOMContentLoaded', () => {
     document.body.style.overflow = o ? 'hidden' : '';
   });
 
+  // Submenú Servicios: se abre y cierra con clic
+  document.querySelectorAll('.has-sub').forEach(box => {
+    const t = box.querySelector('.sub-toggle');
+    const set = o => { box.classList.toggle('open', o); t.setAttribute('aria-expanded', o); };
+    t.addEventListener('click', e => { e.stopPropagation(); set(!box.classList.contains('open')); });
+    document.addEventListener('click', e => { if (!box.contains(e.target) && !header.classList.contains('open')) set(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && box.classList.contains('open')) { set(false); t.focus(); } });
+  });
+
   // Menú de una sola página: cerrar al elegir sección y marcar la sección visible
   const links = [...document.querySelectorAll('.menu a')];
   links.forEach(a => a.addEventListener('click', () => {
