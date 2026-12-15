@@ -25,6 +25,12 @@ IG_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-widt
 LI_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.83v1.54h.05c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.67 4.8 6.13V21h-4v-4.98c0-1.19-.02-2.72-1.66-2.72-1.66 0-1.91 1.3-1.91 2.63V21h-4z"/></svg>'
 SOCIAL = f'<div class="social"><a href="{IG}" target="_blank" rel="noopener" aria-label="Instagram de PerPHect">{IG_SVG}</a><a href="{LI}" target="_blank" rel="noopener" aria-label="LinkedIn de PerPHect">{LI_SVG}</a><a href="{FB}" target="_blank" rel="noopener" aria-label="Facebook de PerPHect">{FB_SVG}</a></div>'
 
+ML_URL = 'https://articulo.mercadolibre.com.mx/MLM-6188726734-el-dilema-de-la-duenitud-_JM'
+ML_LOGO = '<img src="/assets/logos/mercado-libre.svg" alt="Mercado Libre" width="1000" height="875">'
+def compra(extra=''):
+    return f'<a class="btn-compra{extra}" href="{ML_URL}" target="_blank" rel="noopener" aria-label="Cómpralo en Mercado Libre"><span class="cl">Cómpralo en:</span>{ML_LOGO}</a>'
+
+
 SERVICIOS = [('/dueno-ceo-a-dueno-presidente', 'Dueño CEO a Dueño Presidente'), ('/estructura-corporativa', 'Estructura Corporativa'), ('/one-on-one', 'One On One'), ('/phamily-office', 'PHamily Office')]
 NAV = [('/', 'Inicio'), ('servicios', 'Servicios'), ('/libro', 'Libro')]
 FONTS = '<link rel="preload" href="/assets/fonts/luiss-sans-regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/luiss-serif-regular.woff2" as="font" type="font/woff2" crossorigin>'
@@ -183,6 +189,17 @@ page('index.html', 'PerPHect | Redefining Business Strategy',
       <a href="#estructura">Estructura de acompañamiento</a>
       <a href="#innovacion">Innovación <b>PerPHect</b></a>
     </nav>
+  </div>
+</section>
+
+<section class="libro-banner dark-marble" aria-label="Libro El Dilema de la Dueñitud">
+  <div class="wrap">
+    <a class="lb-cover" href="/libro"><picture><source srcset="/assets/img/libro-cubierta.webp" type="image/webp"><img src="/assets/img/libro-cubierta.jpg" alt="Portada del libro El Dilema de la Dueñitud" width="374" height="516" loading="lazy"></picture></a>
+    <div class="lb-txt rv">
+      <h2><a href="/libro"><span class="t-sm">El</span> Dilema <span class="t-sm">de la</span> Dueñitud</a></h2>
+      <p class="libro-sub">Dueño CEO a Dueño Presidente</p>
+    </div>
+    <div class="lb-cta rv">{compra()}</div>
   </div>
 </section>
 
@@ -578,12 +595,6 @@ page('phamily-office.html', 'PHamily Office | PerPHect',
     <p class="rv" style="margin-top:26px;max-width:860px;font-size:19px">Un Family Office busca preservar y acrecentar el patrimonio, ofreciendo estructura, profesionalización y visión estratégica para la creación y expansión de riqueza entre generaciones, es un modelo que acompaña a la filosofía central del Family Office y refuerza la visión de expansión del patrimonio familiar.</p>
   </div>
 </section>''')
-
-
-ML_URL = 'https://articulo.mercadolibre.com.mx/MLM-6188726734-el-dilema-de-la-duenitud-_JM'
-ML_LOGO = '<img src="/assets/logos/mercado-libre.svg" alt="Mercado Libre" width="1000" height="875">'
-def compra(extra=''):
-    return f'<a class="btn-compra{extra}" href="{ML_URL}" target="_blank" rel="noopener" aria-label="Cómpralo en Mercado Libre"><span class="cl">Cómpralo en:</span>{ML_LOGO}</a>'
 
 
 # ================= LIBRO =================

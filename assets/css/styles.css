@@ -591,3 +591,19 @@ h2 .ooo{font-weight:inherit}
 .libro-compra{margin-top:40px}
 .libro-cierre{padding:0 0 var(--sec);text-align:center}
 @media (max-width:900px){.libro-compra{margin-top:30px}.btn-compra{gap:14px;padding:8px 18px 8px 18px}.btn-compra img{height:50px}}
+/* Banner del libro en Inicio */
+.libro-banner{padding:64px 0;border-top:6px solid var(--oro);border-bottom:6px solid var(--oro)}
+.libro-banner .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:48px;align-items:center}
+.lb-cover img{width:150px;height:auto;display:block;box-shadow:0 22px 44px -18px rgba(0,0,0,.7);transition:transform .25s}
+.lb-cover:hover img{transform:translateY(-3px)}
+.lb-txt h2{color:#fff;font-size:clamp(30px,3.6vw,46px);text-transform:uppercase;line-height:1.05;max-width:none}
+.lb-txt h2 a{color:inherit}
+.lb-txt h2 .t-sm{font-size:.55em;text-transform:none}
+.lb-txt .libro-sub{margin-top:16px}
+@media (max-width:900px){
+  .libro-banner{padding:48px 0}
+  .libro-banner .wrap{grid-template-columns:auto 1fr;gap:24px 22px}
+  .lb-cover img{width:104px}
+  .lb-cta{grid-column:1 / -1}
+  .lb-txt .libro-sub{font-size:11px;letter-spacing:.18em}
+}
