@@ -369,6 +369,12 @@ def organo(n, title, items):
     return f'<div class="organo rv"><span class="n">{n}.</span><h3>{title}</h3><ul class="benefits">{lis}</ul></div>'
 
 
+def cta_servicio(nombre):
+    from urllib.parse import quote
+    wa = f'https://wa.me/{WA_NUM}?text=' + quote(f'Hola, vi el sitio web de PerPHect y me interesa el servicio {nombre}.')
+    return f'''<section class="cta-gold"><div class="wrap"><div><h2 class="rv">Hablemos de la siguiente etapa de tu empresa.</h2></div><div class="cta-btns rv"><a href="/#contacto" class="btn btn-dark">Contacto</a><a href="{wa}" class="btn btn-wa" target="_blank" rel="noopener">{WA_SVG}WhatsApp</a></div></div></section>'''
+
+
 # ---- 1. Dueño CEO a Dueño Presidente ----
 page('dueno-ceo-a-dueno-presidente.html', 'Dueño CEO a Dueño Presidente | PerPHect',
      'Nuestro objetivo es transformar al Dueño-CEO, atrapado en la operación, en un Dueño-Presidente, enfocado en la visión, el crecimiento y el legado.',
@@ -442,7 +448,9 @@ page('dueno-ceo-a-dueno-presidente.html', 'Dueño CEO a Dueño Presidente | PerP
   </div>
 </section>
 
-{PROPUESTA_VALOR}''')
+{PROPUESTA_VALOR}
+
+{cta_servicio('Dueño CEO a Dueño Presidente')}''')
 
 
 # ---- 2. Estructura Corporativa ----
@@ -489,7 +497,9 @@ page('estructura-corporativa.html', 'Estructura Corporativa | PerPHect',
   </div>
 </section>
 
-{PROPUESTA_VALOR}''')
+{PROPUESTA_VALOR}
+
+{cta_servicio('Estructura Corporativa')}''')
 
 
 # ---- 3. One On One ----
@@ -528,7 +538,9 @@ page('one-on-one.html', 'One On One | PerPHect',
   </div>
 </section>
 
-{PROPUESTA_VALOR}''')
+{PROPUESTA_VALOR}
+
+{cta_servicio('One On One')}''')
 
 
 # ---- 4. PHamily Office ----
@@ -594,7 +606,9 @@ page('phamily-office.html', 'PHamily Office | PerPHect',
     <h2 class="rv">Planeación Activa Patrimonial <em>(PAP)</em></h2>
     <p class="rv" style="margin-top:26px;max-width:860px;font-size:19px">Un Family Office busca preservar y acrecentar el patrimonio, ofreciendo estructura, profesionalización y visión estratégica para la creación y expansión de riqueza entre generaciones, es un modelo que acompaña a la filosofía central del Family Office y refuerza la visión de expansión del patrimonio familiar.</p>
   </div>
-</section>''')
+</section>
+
+{cta_servicio('PHamily Office')}''')
 
 
 # ================= LIBRO =================

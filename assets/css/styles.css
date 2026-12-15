@@ -607,3 +607,10 @@ h2 .ooo{font-weight:inherit}
   .lb-cta{grid-column:1 / -1}
   .lb-txt .libro-sub{font-size:11px;letter-spacing:.18em}
 }
+/* CTA de servicios */
+.cta-btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn-wa{background:#fff;color:var(--carbon);border-color:#fff}
+.btn-wa svg{width:18px;height:18px;color:#1a9e4b}
+.btn-wa:hover{background:var(--carbon);color:#fff;border-color:var(--carbon)}
+.btn-wa:hover svg{color:#25d366}
+@media (max-width:900px){.cta-btns{width:100%}.cta-btns .btn{flex:1 1 100%}}
