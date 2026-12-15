@@ -324,8 +324,8 @@ page('libro.html', 'El Dilema de la Dueñitud | PerPHect',
   <div class="wrap split" style="align-items:center">
     <div>
       <span class="dots" aria-hidden="true"></span>
-      <p class="pregunta rv">¿Eres empresario y te ha pasado que estás en una reunión de la cual debes salir para resolver problemas operativos?</p>
-      <p class="pregunta rv">¿Sientes que, como dueño, estás demasiado inmerso en la ejecución de tu empresa?</p>
+      <p class="pregunta rv"><span class="sig">¿</span>Eres empresario y te ha pasado que estás en una reunión de la cual debes salir para resolver problemas operativos?</p>
+      <p class="pregunta rv"><span class="sig">¿</span>Sientes que, como dueño, estás demasiado inmerso en la ejecución de tu empresa?</p>
     </div>
     <div class="libro-foto rv">{foto('libro-sillon', 'Libro El Dilema de la Dueñitud', 769, 1024)}</div>
   </div>
