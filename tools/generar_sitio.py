@@ -580,6 +580,12 @@ page('phamily-office.html', 'PHamily Office | PerPHect',
 </section>''')
 
 
+ML_URL = 'https://articulo.mercadolibre.com.mx/MLM-6188726734-el-dilema-de-la-duenitud-_JM'
+ML_LOGO = '<span class="ml-logo">Mercado Libre</span>'  # se reemplaza por el logo oficial
+def compra(extra=''):
+    return f'<a class="btn-compra{extra}" href="{ML_URL}" target="_blank" rel="noopener" aria-label="Cómpralo en Mercado Libre"><span class="cl">Cómpralo en:</span>{ML_LOGO}</a>'
+
+
 # ================= LIBRO =================
 def foto(name, alt, w, h):
     return f'<picture><source srcset="/assets/img/{name}.webp" type="image/webp"><img src="/assets/img/{name}.jpg" alt="{alt}" width="{w}" height="{h}" loading="lazy" decoding="async"></picture>'
@@ -594,6 +600,7 @@ page('libro.html', 'El Dilema de la Dueñitud | PerPHect',
     <div class="libro-hero-txt">
       <h1><span class="t-sm">El</span> Dilema <span class="t-sm">de la</span><br>Dueñitud</h1>
       <p class="libro-sub">Dueño CEO a Dueño Presidente</p>
+      <div class="libro-compra">{compra()}</div>
     </div>
   </div>
 </section>
@@ -635,6 +642,10 @@ page('libro.html', 'El Dilema de la Dueñitud | PerPHect',
     </div>
     <div class="libro-foto rv">{foto('libro-mesa', 'Libro El Dilema de la Dueñitud', 769, 1024)}</div>
   </div>
+</section>
+
+<section class="libro-cierre">
+  <div class="wrap">{compra(' dark')}</div>
 </section>''')
 
 # ================= 404 =================
