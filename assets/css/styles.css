@@ -197,6 +197,13 @@ header.open .burger span::after{transform:translateY(-7px) rotate(-45deg)}
 .quote-big em{color:var(--gold-text)}
 .quote-src{text-align:center;margin-top:34px;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
 
+.quote-photo{color:#fff;overflow:hidden;isolation:isolate;padding:clamp(140px,16vw,240px) 0;background:var(--ink)}
+.quote-photo .hero-bg{background-image:url(../img/inicio-filosofia.jpg);background-image:image-set(url(../img/inicio-filosofia.webp) type("image/webp"),url(../img/inicio-filosofia.jpg) type("image/jpeg"));background-position:center 45%;animation:drift 40s ease-in-out infinite alternate}
+.quote-photo::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at center,rgba(15,15,15,.72) 0%,rgba(15,15,15,.55) 60%,rgba(15,15,15,.75) 100%)}
+.quote-photo .quote-big{text-shadow:0 2px 30px rgba(0,0,0,.45)}
+.quote-photo .quote-big em{color:var(--gold-light)}
+.quote-photo .quote-src{color:rgba(255,255,255,.75)}
+
 /* Libro destacado */
 .book-feature .photo{aspect-ratio:4/5}
 .book-feature h2 em{color:var(--gold-text)}

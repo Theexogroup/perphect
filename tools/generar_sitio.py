@@ -301,7 +301,8 @@ page('index.html', 'PerPHect | Consejería estratégica para dueños de empresa'
   </div>
 </section>
 
-<section class="sec ivory">
+<section class="sec quote-photo">
+  <div class="hero-bg" aria-hidden="true"></div>
   <div class="wrap">
     <p class="quote-big rv">Desarrollo empresarial para el desarrollo económico, <em>para el desarrollo social.</em></p>
     <p class="quote-src rv">Nuestra filosofía</p>
