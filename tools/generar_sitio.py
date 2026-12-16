@@ -224,9 +224,9 @@ svc_rows = ''.join(f'''<a class="svc-row rv" href="{s[0]}"><span class="n">{i + 
 
 page('index.html', 'PerPHect | Consejería estratégica para dueños de empresa',
      'Acompañamos a dueños de empresa a dejar la operación y dirigir con estrategia, gobierno corporativo y visión de largo plazo. Empresarios consultando a empresarios.',
-     dark=True, extra_head=TURNSTILE, body=f'''
-<section class="hero">
-  <div class="hero-bg" style="background-image:url(/assets/img/roca.jpg)" aria-hidden="true"></div>
+     dark=True, extra_head='\n<link rel="preload" as="image" href="/assets/img/inicio-consejo.webp" type="image/webp">' + TURNSTILE, body=f'''
+<section class="hero hero-photo">
+  <div class="hero-bg" aria-hidden="true"></div>
   <div class="wrap">
     <p class="eyebrow">Consejería estratégica para dueños de empresa</p>
     <h1>La asesoría no es una persona. <em>Es un sistema.</em></h1>
