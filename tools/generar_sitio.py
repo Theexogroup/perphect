@@ -447,7 +447,7 @@ def objetivo(diag, impl):
 
 page('estructura-corporativa.html', 'Estructura Corporativa | PerPHect',
      'Check up corporativo de cada entidad y sus vinculaciones para definir la estructura óptima: eficiencia, transparencia, cohesión y patrimonio protegido.',
-     dark=True, body=svc_hero(1, 'Hacemos un check up corporativo de cada entidad y sus vinculaciones. A partir de ese análisis definimos la estructura óptima para garantizar eficiencia, transparencia y cohesión.') + f'''
+     dark=True, body=svc_hero(1, 'Hacemos un check up corporativo de cada entidad y sus vinculaciones. A partir de ese análisis definimos la estructura óptima para garantizar eficiencia, transparencia y cohesión.', photo='servicio-estructura') + f'''
 
 <section class="sec">
   <div class="wrap side">
