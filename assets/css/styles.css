@@ -123,8 +123,10 @@ header.open .burger span::after{transform:translateY(-7px) rotate(-45deg)}
 .scroll-cue i{width:1px;height:38px;background:linear-gradient(var(--gold-light),transparent);animation:cue 2.4s ease-in-out infinite}
 @keyframes cue{0%,100%{transform:scaleY(.4);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}}
 
-.hero-photo .hero-bg{background-image:url(../img/inicio-consejo.jpg);background-image:image-set(url(../img/inicio-consejo.webp) type("image/webp"),url(../img/inicio-consejo.jpg) type("image/jpeg"));background-position:center 40%;animation-duration:40s}
+.hero-photo .hero-bg{background-image:url(../img/inicio-sala.jpg);background-image:image-set(url(../img/inicio-sala.webp) type("image/webp"),url(../img/inicio-sala.jpg) type("image/jpeg"));background-position:center 62%;animation-duration:40s}
 .hero-photo::before{background:linear-gradient(90deg,rgba(15,15,15,.78) 0%,rgba(15,15,15,.45) 50%,rgba(15,15,15,.2) 100%),linear-gradient(180deg,rgba(15,15,15,.55) 0%,rgba(15,15,15,0) 30%,rgba(15,15,15,.15) 60%,rgba(15,15,15,.9) 100%)}
+
+.photo-band{margin-top:72px;aspect-ratio:16/9}
 
 /* Página interior: héroe compacto */
 .page-hero{background:var(--ink);color:#fff;padding:200px 0 clamp(72px,8vw,120px);overflow:hidden;isolation:isolate}

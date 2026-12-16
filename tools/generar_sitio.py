@@ -224,7 +224,7 @@ svc_rows = ''.join(f'''<a class="svc-row rv" href="{s[0]}"><span class="n">{i + 
 
 page('index.html', 'PerPHect | Consejería estratégica para dueños de empresa',
      'Acompañamos a dueños de empresa a dejar la operación y dirigir con estrategia, gobierno corporativo y visión de largo plazo. Empresarios consultando a empresarios.',
-     dark=True, extra_head='\n<link rel="preload" as="image" href="/assets/img/inicio-consejo.webp" type="image/webp">' + TURNSTILE, body=f'''
+     dark=True, extra_head='\n<link rel="preload" as="image" href="/assets/img/inicio-sala.webp" type="image/webp">' + TURNSTILE, body=f'''
 <section class="hero hero-photo">
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="wrap">
@@ -269,6 +269,7 @@ page('index.html', 'PerPHect | Consejería estratégica para dueños de empresa'
       <div><p class="eyebrow rv">Innovación PerPHect</p><h2 class="rv">No depende de la voz de un socio. <em>Depende de una comisión.</em></h2></div>
       <p class="lead rv">La Comisión de Análisis PerPHect es una estructura colegiada que analiza cada proyecto como un caso de estudio, para llegar a decisiones de alto impacto.</p>
     </div>
+    <div class="photo photo-band rv">{foto('inicio-consejo', 'Sesión de trabajo colegiada alrededor de una mesa de consejo', 1344, 756)}</div>
     <div class="steps">
       <div class="rv"><span class="n">01</span><h3>Problema</h3><p>Identificamos con claridad el reto.</p></div>
       <div class="rv d1"><span class="n">02</span><h3>Oportunidad</h3><p>Reconocemos las áreas de crecimiento o mejora.</p></div>
