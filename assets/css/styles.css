@@ -43,6 +43,7 @@ h1 em,h2 em,h3 em{font-style:italic}
 .dark h1 em,.dark h2 em,.hero h1 em,.page-hero h1 em,.cta-final h2 em,.book-hero h1 em{color:var(--gold-light)}
 h2 em{color:var(--gold-text)}
 p+p{margin-top:1.1em}
+.cols2>p,.cols3>p,.split>p,.outcomes p{margin-top:0}
 .lead{font-size:clamp(19px,1.6vw,22px);line-height:1.6;color:var(--muted);max-width:640px}
 .dark .lead,.dark p{color:var(--muted-dark)}
 .eyebrow{display:inline-flex;align-items:center;gap:14px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-text);font-weight:700;margin-bottom:28px}
@@ -89,6 +90,7 @@ body.over-dark header:not(.solid):not(.open) .brand .logo-dark{display:none}
 .sub-toggle i{width:6px;height:6px;border-right:1.3px solid currentColor;border-bottom:1.3px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .3s}
 .has-sub.open .sub-toggle i{transform:translateY(1px) rotate(-135deg)}
 .menu .btn{padding:13px 24px;font-size:13px}
+.menu>a.btn-ink,.menu>a.btn-ink:hover,.menu>a.btn-ink:focus,.menu>a.btn-ink:active{color:#fff}
 body.over-dark header:not(.solid):not(.open) .menu>a:not(.btn),body.over-dark header:not(.solid):not(.open) .sub-toggle{color:#fff}
 body.over-dark header:not(.solid):not(.open) .menu .btn{background:transparent;border-color:rgba(255,255,255,.45);color:#fff}
 body.over-dark header:not(.solid):not(.open) .menu .btn:hover{border-color:#fff}
