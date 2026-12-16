@@ -20,11 +20,16 @@ document.addEventListener('DOMContentLoaded', () => {
     document.body.style.overflow = o ? 'hidden' : '';
   });
 
-  // Submenú Servicios: se abre y cierra con clic
+  // Submenú Servicios: clic y teclado; cursor en escritorio
   document.querySelectorAll('.has-sub').forEach(box => {
     const t = box.querySelector('.sub-toggle');
     const set = o => { box.classList.toggle('open', o); t.setAttribute('aria-expanded', o); };
     t.addEventListener('click', e => { e.stopPropagation(); set(!box.classList.contains('open')); });
+    // En escritorio también se abre al pasar el cursor
+    const hover = matchMedia('(hover: hover) and (min-width: 961px)');
+    let tm;
+    box.addEventListener('mouseenter', () => { if (hover.matches) { clearTimeout(tm); set(true); } });
+    box.addEventListener('mouseleave', () => { if (hover.matches) tm = setTimeout(() => set(false), 180); });
     document.addEventListener('click', e => { if (!box.contains(e.target) && !header.classList.contains('open')) set(false); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && box.classList.contains('open')) { set(false); t.focus(); } });
   });
