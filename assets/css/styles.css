@@ -371,8 +371,8 @@ footer a:hover{color:#fff}
 .cities{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.55)}
 .member{display:flex;align-items:center;gap:18px}
 .member span{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.55)}
-.member a{display:block;background:#fff;border-radius:6px;padding:8px 14px;transition:opacity .3s}
-.member a:hover{opacity:.88}
+.member a{display:block;transition:opacity .3s}
+.member a:hover{opacity:.75}
 .member img{height:58px;width:auto}
 .f-bottom{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:36px;font-size:13px;color:rgba(255,255,255,.5)}
 .f-bottom nav{display:flex;gap:22px}
@@ -389,9 +389,9 @@ footer a:hover{color:#fff}
 .notice{border-left:2px solid var(--gold);background:var(--ivory);padding:20px 24px;margin:28px 0;color:var(--muted)}
 
 /* WhatsApp flotante */
-.wa{position:fixed;right:24px;bottom:24px;z-index:60;width:58px;height:58px;display:grid;place-items:center;background:#1f8f4e;color:#fff;border-radius:50%;box-shadow:0 14px 30px -10px rgba(0,0,0,.4);transition:transform .35s var(--ease),background .3s}
-.wa:hover{transform:translateY(-3px);background:#187a42}
-.wa svg{width:28px;height:28px}
+.wa{position:fixed;right:24px;bottom:24px;z-index:60;width:60px;height:60px;display:grid;place-items:center;background:#25D366;color:#fff;border-radius:16px;box-shadow:0 14px 30px -10px rgba(0,0,0,.45);transition:transform .35s var(--ease),background .3s}
+.wa:hover{transform:translateY(-3px);background:#1ebe5a}
+.wa svg{width:34px;height:34px}
 body:has(header.open) .wa{display:none}
 
 /* Cookies */
@@ -498,7 +498,8 @@ body.ck-open{overflow:hidden}
   .book-hero .sub{font-size:12px;letter-spacing:.18em}
   .f-top{grid-template-columns:1fr}
   .f-mid{flex-direction:column;align-items:flex-start}
-  .wa{right:16px;bottom:16px;width:52px;height:52px}
+  .wa{right:16px;bottom:16px;width:54px;height:54px;border-radius:14px}
+  .wa svg{width:30px;height:30px}
   .ck-banner{left:12px;right:12px;bottom:12px;padding:18px}
   .ck-actions .ck-btn{flex:1 1 auto}
 }
