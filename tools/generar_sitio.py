@@ -168,10 +168,16 @@ def outcomes(items):
     return '<div class="outcomes">' + ''.join(f'<div class="rv"><span class="n">{i:02d}</span><p>{t}</p></div>' for i, t in enumerate(items, 1)) + '</div>'
 
 
-def svc_hero(idx, lead):
+def svc_hero(idx, lead, photo=None):
     s = SERVICIOS[idx]
-    return f'''<section class="page-hero">
-  <div class="hero-bg" style="background-image:url(/assets/img/marmol-negro.jpg)" aria-hidden="true"></div>
+    if photo:
+        bg = f'background-image:url(/assets/img/{photo}.jpg);background-image:image-set(url(/assets/img/{photo}.webp) type("image/webp"),url(/assets/img/{photo}.jpg) type("image/jpeg"))'
+        icon = ''
+    else:
+        bg = 'background-image:url(/assets/img/marmol-negro.jpg)'
+        icon = f'<div class="hero-icon" aria-hidden="true"><img src="/assets/img/servicios/{s[5]}.png" alt="" width="{s[6]}" height="{s[7]}"></div>'
+    return f'''<section class="page-hero{' photo-hero' if photo else ''}">
+  <div class="hero-bg" style='{bg}' aria-hidden="true"></div>
   <div class="wrap grid">
     <div>
       <p class="crumbs"><a href="/">Inicio</a><span>/</span><a href="/servicios">Servicios</a></p>
@@ -179,7 +185,7 @@ def svc_hero(idx, lead):
       <h1>{s[2]}</h1>
       <p class="lead">{lead}</p>
     </div>
-    <div class="hero-icon" aria-hidden="true"><img src="/assets/img/servicios/{s[5]}.png" alt="" width="{s[6]}" height="{s[7]}"></div>
+    {icon}
   </div>
 </section>'''
 
@@ -380,7 +386,7 @@ page('servicios.html', 'Servicios | PerPHect',
 # ---- 1. Dueño CEO a Dueño Presidente ----
 page('dueno-ceo-a-dueno-presidente.html', 'Dueño CEO a Dueño Presidente | PerPHect',
      'Transformamos al Dueño-CEO, atrapado en la operación, en un Dueño-Presidente enfocado en la visión, el crecimiento y el legado, con la metodología GESFARO.',
-     dark=True, body=svc_hero(0, 'La transformación de una empresa empieza con la evolución de su dueño. Te acompañamos a salir de la operación para enfocarte en la visión, el crecimiento y el legado.') + f'''
+     dark=True, body=svc_hero(0, 'La transformación de una empresa empieza con la evolución de su dueño. Te acompañamos a salir de la operación para enfocarte en la visión, el crecimiento y el legado.', photo='servicio-dueno-presidente') + f'''
 
 <section class="sec">
   <div class="wrap">
