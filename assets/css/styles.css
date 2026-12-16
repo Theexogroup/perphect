@@ -90,7 +90,8 @@ body.over-dark header:not(.solid):not(.open) .brand .logo-dark{display:none}
 .sub-toggle i{width:6px;height:6px;border-right:1.3px solid currentColor;border-bottom:1.3px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .3s}
 .has-sub.open .sub-toggle i{transform:translateY(1px) rotate(-135deg)}
 .menu .btn{padding:13px 24px;font-size:13px}
-.menu>a.btn-ink,.menu>a.btn-ink:hover,.menu>a.btn-ink:focus,.menu>a.btn-ink:active{color:#fff}
+.menu>a.btn-ink,.menu>a.btn-ink:focus,.menu>a.btn-ink:active{color:#fff;background:var(--ink);border:1px solid var(--ink)}
+.menu>a.btn-ink:hover{color:#fff;background:var(--ink-3)}
 body.over-dark header:not(.solid):not(.open) .menu>a:not(.btn),body.over-dark header:not(.solid):not(.open) .sub-toggle{color:#fff}
 body.over-dark header:not(.solid):not(.open) .menu .btn{background:transparent;border-color:rgba(255,255,255,.45);color:#fff}
 body.over-dark header:not(.solid):not(.open) .menu .btn:hover{border-color:#fff}

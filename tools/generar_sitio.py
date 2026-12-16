@@ -14,8 +14,9 @@ WA_TXT = 'Hola%20vi%20el%20sitio%20web%20de%20PerPHect%2C%20me%20gustar%C3%ADa%2
 WA_LINK = f'https://wa.me/{WA_NUM}?text={WA_TXT}' if WA_NUM else ''
 WA_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.03c-.24.68-1.42 1.3-1.95 1.34-.5.05-.97.23-3.27-.68-2.77-1.09-4.51-3.92-4.65-4.1-.13-.18-1.11-1.48-1.11-2.82 0-1.34.7-2 .95-2.27.25-.27.54-.34.72-.34h.52c.17 0 .39-.06.61.47.24.55.79 1.9.86 2.04.07.14.11.3.02.48-.09.18-.14.3-.27.46-.14.16-.29.36-.41.48-.14.14-.28.29-.12.56.16.27.71 1.17 1.52 1.9 1.05.93 1.93 1.22 2.2 1.36.27.14.43.11.59-.07.16-.18.68-.79.86-1.06.18-.27.36-.23.61-.14.25.09 1.59.75 1.86.89.27.14.45.2.52.32.07.11.07.66-.17 1.33z"/></svg>'
 
-CDMX = 'Juan de Acuña 318, Lomas de Chapultepec,<br>Miguel Hidalgo, CDMX, 11000'
-DAL = '3441 Halifax St, Dallas,<br>Texas 75247, EE. UU.'
+CDMX = 'Juan de Acuña 318, Lomas de Chapultepec IV Sección,<br>Miguel Hidalgo, C.P. 11000, Ciudad de México, México'
+EMAIL = 'hola@perphect.com'
+DAL = '3441 Halifax St., Dallas,<br>Texas 75247, Estados Unidos'
 
 IG = 'https://www.instagram.com/perphect.pro'
 LI = 'https://www.linkedin.com/company/perphect'
@@ -129,14 +130,14 @@ def page(fname, title, desc, body, dark=False, extra_head='', noindex=False, og_
     <div class="f-top">
       <div class="f-brand"><img src="/assets/logos/perphect-blanco.svg" alt="PerPHect · Redefining Business Strategy" width="220" height="75" loading="lazy"><p>Empresarios consultando a empresarios. Estrategia, gobierno corporativo y visión de largo plazo para dueños de empresa.</p>{SOCIAL}</div>
       <div><p class="fh">Servicios</p><ul>{svc_li}</ul></div>
-      <div><p class="fh">PerPHect</p><ul><li><a href="/">Inicio</a></li><li><a href="/servicios">Servicios</a></li><li><a href="{LIBRO}">{LIBRO_T}</a></li><li><a href="/#contacto">Contacto</a></li><li><a href="{WA_LINK}" target="_blank" rel="noopener">WhatsApp {WA_DISPLAY}</a></li></ul></div>
+      <div><p class="fh">PerPHect</p><ul><li><a href="/">Inicio</a></li><li><a href="/servicios">Servicios</a></li><li><a href="{LIBRO}">{LIBRO_T}</a></li><li><a href="/#contacto">Contacto</a></li><li><a href="{WA_LINK}" target="_blank" rel="noopener">WhatsApp {WA_DISPLAY}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li></ul></div>
       <div><p class="fh">Oficinas</p><div class="addr"><div><b>Ciudad de México</b><p>{CDMX}</p></div><div><b>Dallas</b><p>{DAL}</p></div></div></div>
     </div>
     <div class="f-mid">
       <p class="cities">Ciudad de México · Dallas</p>
       <div class="member"><span>Miembro de</span><a href="https://www.theexogroup.com" target="_blank" rel="noopener" aria-label="EXO Group, 10 años"><img src="/assets/logos/exo-group-10-anos.svg" alt="EXO Group · 10 años" width="236" height="172" loading="lazy"></a></div>
     </div>
-    <div class="f-bottom"><p>© <span id="yr">2026</span> PerPHect®. Todos los derechos reservados.</p><nav aria-label="Legal"><a href="/aviso-privacidad">Aviso de privacidad</a><button type="button" data-cookie-settings>Configurar cookies</button></nav></div>
+    <div class="f-bottom"><p>© <span id="yr">2026</span> PerPHect® | Redefining Business Strategy. Todos los derechos reservados.</p><nav aria-label="Legal"><a href="/aviso-de-privacidad">Aviso de privacidad</a><button type="button" data-cookie-settings>Configurar cookies</button></nav></div>
   </div>
 </footer>
 {wa}
@@ -217,7 +218,7 @@ FORM = f'''<form id="leadForm" class="form" novalidate>
         <div class="field"><label for="email">Email <abbr title="Obligatorio">*</abbr></label><input id="email" name="email" type="email" autocomplete="email" maxlength="160" required><div class="msg">Escribe un email válido.</div></div>
         <div class="field"><label for="whatsapp">WhatsApp <abbr title="Obligatorio">*</abbr></label><input id="whatsapp" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" maxlength="25" placeholder="+52 55 1234 5678" required><div class="msg">Escribe tu número con lada (10 a 15 dígitos).</div></div>
         <div class="field"><label for="comentarios">¿En qué etapa está tu empresa?</label><textarea id="comentarios" name="comentarios" rows="2" maxlength="1500" placeholder="Opcional"></textarea></div>
-        <div class="consents"><label class="consent" for="aceptaPrivacidad"><input id="aceptaPrivacidad" type="checkbox" required><span>He leído el <a href="/aviso-privacidad" target="_blank" rel="noopener">aviso de privacidad</a> y autorizo a PerPHect a usar mis datos para contactarme y atender esta solicitud. <abbr title="Obligatorio">*</abbr></span></label>
+        <div class="consents"><label class="consent" for="aceptaPrivacidad"><input id="aceptaPrivacidad" type="checkbox" required><span>He leído el <a href="/aviso-de-privacidad" target="_blank" rel="noopener">aviso de privacidad</a> y autorizo a PerPHect a usar mis datos para contactarme y atender esta solicitud. <abbr title="Obligatorio">*</abbr></span></label>
         <label class="consent" for="aceptaMarketing"><input id="aceptaMarketing" type="checkbox"><span>Autorizo recibir publicidad, novedades e invitaciones de PerPHect por correo electrónico y WhatsApp.</span></label></div>
         <div class="ts-box" id="perphect-turnstile"></div>
         <noscript><p class="fine">Para enviar este formulario activa JavaScript o escríbenos por <a href="{WA_LINK}">WhatsApp</a>.</p></noscript>
@@ -329,6 +330,7 @@ page('index.html', 'PerPHect | Consejería estratégica para dueños de empresa'
       <p class="lead rv" style="margin-top:28px">Cuéntanos brevemente dónde estás hoy. Te contactaremos para agendar una conversación.</p>
       <div class="offices rv">
         <div><span>WhatsApp</span><a href="{WA_LINK}" target="_blank" rel="noopener">{WA_DISPLAY}</a></div>
+        <div><span>Correo</span><a href="mailto:{EMAIL}">{EMAIL}</a></div>
         <div><span>Ciudad de México</span><p>{CDMX}</p></div>
         <div><span>Dallas</span><p>{DAL}</p></div>
       </div>
@@ -654,14 +656,17 @@ page('404.html', 'Página no encontrada | PerPHect', 'La página que buscas no e
 
 
 # ================= AVISO =================
-page('aviso-privacidad.html', 'Aviso de privacidad | PerPHect', 'Aviso de privacidad y política de cookies de PerPHect.', f'''
+page('aviso-de-privacidad.html', 'Aviso de privacidad | PerPHect', 'Aviso de privacidad y política de cookies de PerPHect.', f'''
 <section class="simple-head">
   <div class="wrap"><p class="eyebrow">Legal</p><h1>Aviso de <em>privacidad</em></h1><p class="lead" style="margin-top:24px">Tratamiento de datos personales y uso de cookies en perphect.com.</p></div>
 </section>
 <section class="sec-tight">
   <div class="wrap legal">
-    <p><b>Responsable:</b> PerPHect<br><b>Sitio web:</b> <a href="https://perphect.com/">https://perphect.com/</a><br><b>Domicilio:</b> {CDMX.replace('<br>', ' ')}</p>
+    <p><b>Responsable:</b> PerPHect® | Redefining Business Strategy<br><b>Sitio web:</b> <a href="https://perphect.com/">https://perphect.com/</a><br><b>Correo de contacto:</b> <a href="mailto:{EMAIL}">{EMAIL}</a><br><b>Domicilio en México:</b> {CDMX.replace('<br>', ' ')}.<br><b>Domicilio en Estados Unidos:</b> {DAL.replace('<br>', ' ')}.</p>
     <p class="notice">El aviso de privacidad integral se publicará en esta página. Mientras tanto, los datos que nos compartes a través del formulario se usan únicamente para contactarte y atender tu solicitud.</p>
+    <h2 id="comunicaciones">Comunicaciones comerciales</h2>
+    <p>PerPHect® envía comunicaciones como parte de sus actividades de información empresarial y comunicación comercial, solo a quienes lo autorizan.</p>
+    <p>Si deseas dejar de recibir nuestras comunicaciones promocionales, puedes cancelar tu suscripción mediante el enlace correspondiente en cada mensaje o solicitarlo a <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
     <h2 id="cookies">Cookies y tecnologías similares</h2>
     <p>Usamos tecnologías necesarias para la seguridad del sitio y del formulario. Solo con tu autorización activaremos herramientas de analítica y publicidad.</p>
     <table><thead><tr><th>Tipo</th><th>Finalidad</th><th>¿Requiere autorización?</th></tr></thead><tbody>
@@ -688,7 +693,9 @@ page('gracias.html', 'Gracias | PerPHect', 'Recibimos tu solicitud.', f'''
 # Redirecciones y sitemap
 if os.path.exists(ROOT + 'libro.html'):
     os.remove(ROOT + 'libro.html')
-open(ROOT + '_redirects', 'w').write(f'/libro {LIBRO} 301\n/libro.html {LIBRO} 301\n')
-pages = ['index.html', 'servicios.html'] + [s[0].lstrip('/') + '.html' for s in SERVICIOS] + ['el-dilema-de-la-duenitud.html', 'aviso-privacidad.html']
+open(ROOT + '_redirects', 'w').write(f'/libro {LIBRO} 301\n/libro.html {LIBRO} 301\n/aviso-privacidad /aviso-de-privacidad 301\n/aviso-privacidad.html /aviso-de-privacidad 301\n')
+if os.path.exists(ROOT + 'aviso-privacidad.html'):
+    os.remove(ROOT + 'aviso-privacidad.html')
+pages = ['index.html', 'servicios.html'] + [s[0].lstrip('/') + '.html' for s in SERVICIOS] + ['el-dilema-de-la-duenitud.html', 'aviso-de-privacidad.html']
 open(ROOT + 'sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{url(p)}</loc></url>\n' for p in pages) + '</urlset>\n')
 print('ok')

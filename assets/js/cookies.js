@@ -61,7 +61,7 @@
     copy.appendChild(el('strong', '', 'Privacidad y cookies'));
     var p = el('p', '', 'Usamos tecnologías necesarias para la seguridad del sitio y del formulario. Solo con tu autorización activaremos herramientas de analítica y publicidad para mejorar tu experiencia y medir nuestras campañas. ');
     var a = el('a', '', 'Aviso de privacidad');
-    a.href = '/aviso-privacidad#cookies';
+    a.href = '/aviso-de-privacidad#cookies';
     p.appendChild(a);
     copy.appendChild(p);
     var acts = el('div', 'ck-actions');
