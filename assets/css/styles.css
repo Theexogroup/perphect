@@ -205,6 +205,9 @@ header.open .burger span::after{transform:translateY(-7px) rotate(-45deg)}
 .quote-photo .quote-big{text-shadow:0 2px 30px rgba(0,0,0,.45)}
 .quote-photo .quote-big em{color:var(--gold-light)}
 .quote-photo .quote-src{color:rgba(255,255,255,.75)}
+.result-photo::before{background:linear-gradient(90deg,rgba(15,15,15,.88) 0%,rgba(15,15,15,.7) 55%,rgba(15,15,15,.55) 100%)}
+.result-photo .statement em{color:var(--gold-light)}
+.result-photo p{color:rgba(255,255,255,.82)}
 
 /* Libro destacado */
 .book-feature .photo{aspect-ratio:4/5}
