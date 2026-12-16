@@ -434,7 +434,7 @@ page('dueno-ceo-a-dueno-presidente.html', 'Dueño CEO a Dueño Presidente | PerP
 </section>
 
 <section class="sec quote-photo">
-  <div class="hero-bg" style='background-image:url(/assets/img/frase-dueno-presidente.jpg);background-image:image-set(url(/assets/img/frase-dueno-presidente.webp) type("image/webp"),url(/assets/img/frase-dueno-presidente.jpg) type("image/jpeg"))' aria-hidden="true"></div>
+  <div class="hero-bg" style='background-image:url(/assets/img/fondo-dueno-presidente.jpg);background-image:image-set(url(/assets/img/fondo-dueno-presidente.webp) type("image/webp"),url(/assets/img/fondo-dueno-presidente.jpg) type("image/jpeg"))' aria-hidden="true"></div>
   <div class="wrap"><p class="quote-big rv">Un liderazgo que no depende de una sola persona, sino de <em>un sistema sólido.</em></p></div>
 </section>
 
@@ -464,7 +464,7 @@ page('estructura-corporativa.html', 'Estructura Corporativa | PerPHect',
 </section>
 
 <section class="sec dark quote-photo result-photo">
-  <div class="hero-bg" style='background-image:url(/assets/img/frase-estructura.jpg);background-image:image-set(url(/assets/img/frase-estructura.webp) type("image/webp"),url(/assets/img/frase-estructura.jpg) type("image/jpeg"))' aria-hidden="true"></div>
+  <div class="hero-bg" style='background-image:url(/assets/img/fondo-estructura.jpg);background-image:image-set(url(/assets/img/fondo-estructura.webp) type("image/webp"),url(/assets/img/fondo-estructura.jpg) type("image/jpeg"))' aria-hidden="true"></div>
   <div class="wrap">
     <p class="eyebrow rv">Resultado final</p>
     <p class="statement rv">Un <em>Manual Estratégico de Gobernanza Corporativa</em> para tu empresa.</p>
@@ -511,7 +511,7 @@ page('one-on-one.html', 'One On One | PerPHect',
 </section>
 
 <section class="sec quote-photo">
-  <div class="hero-bg" style='background-image:url(/assets/img/frase-one-on-one.jpg);background-image:image-set(url(/assets/img/frase-one-on-one.webp) type("image/webp"),url(/assets/img/frase-one-on-one.jpg) type("image/jpeg"))' aria-hidden="true"></div>
+  <div class="hero-bg" style='background-image:url(/assets/img/fondo-one-on-one.jpg);background-image:image-set(url(/assets/img/fondo-one-on-one.webp) type("image/webp"),url(/assets/img/fondo-one-on-one.jpg) type("image/jpeg"))' aria-hidden="true"></div>
   <div class="wrap"><p class="quote-big rv">Un acompañamiento estratégico que responde al presente y <em>abre camino al mañana.</em></p></div>
 </section>
 
@@ -549,7 +549,7 @@ page('phamily-office.html', 'PHamily Office | PerPHect',
 </section>
 
 <section class="sec quote-photo">
-  <div class="hero-bg" style='background-image:url(/assets/img/frase-phamily.jpg);background-image:image-set(url(/assets/img/frase-phamily.webp) type("image/webp"),url(/assets/img/frase-phamily.jpg) type("image/jpeg"))' aria-hidden="true"></div>
+  <div class="hero-bg" style='background-image:url(/assets/img/fondo-phamily.jpg);background-image:image-set(url(/assets/img/fondo-phamily.webp) type("image/webp"),url(/assets/img/fondo-phamily.jpg) type("image/jpeg"))' aria-hidden="true"></div>
   <div class="wrap"><p class="quote-big rv">Proteger, preservar y <em>hacer crecer</em> el patrimonio familiar.</p><p class="quote-src rv">Filosofía central</p></div>
 </section>
 
