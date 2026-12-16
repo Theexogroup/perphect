@@ -518,7 +518,7 @@ page('one-on-one.html', 'One On One | PerPHect',
 # ---- 4. PHamily Office ----
 page('phamily-office.html', 'PHamily Office | PerPHect',
      'Un Family Office gestiona de forma integral el patrimonio de un grupo familiar. En PerPHect proponemos continuar, incrementar y rediseñar la creación de riqueza.',
-     dark=True, body=svc_hero(3, 'Una figura dedicada a gestionar de forma integral el patrimonio de un grupo familiar: inversiones financieras, inmobiliarias y empresariales, sucesión y planificación global.') + f'''
+     dark=True, body=svc_hero(3, 'Una figura dedicada a gestionar de forma integral el patrimonio de un grupo familiar: inversiones financieras, inmobiliarias y empresariales, sucesión y planificación global.', photo='servicio-phamily') + f'''
 
 <section class="sec">
   <div class="wrap side">
