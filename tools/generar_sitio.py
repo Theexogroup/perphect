@@ -479,7 +479,7 @@ page('estructura-corporativa.html', 'Estructura Corporativa | PerPHect',
 # ---- 3. One On One ----
 page('one-on-one.html', 'One On One | PerPHect',
      'Un servicio para empresarios que enfrentan un reto puntual y requieren una solución concreta en el corto plazo, con la metodología PerPHect.',
-     dark=True, body=svc_hero(2, 'Para el empresario que enfrenta un reto puntual y necesita una solución concreta en el corto plazo, sin comprometerse todavía a un proceso de institucionalización completo.') + f'''
+     dark=True, body=svc_hero(2, 'Para el empresario que enfrenta un reto puntual y necesita una solución concreta en el corto plazo, sin comprometerse todavía a un proceso de institucionalización completo.', photo='servicio-one-on-one') + f'''
 
 <section class="sec">
   <div class="wrap side">
