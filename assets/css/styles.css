@@ -451,7 +451,8 @@ body.ck-open{overflow:hidden}
   .burger{display:block}
   .menu{position:fixed;top:76px;left:0;right:0;bottom:0;background:var(--paper);flex-direction:column;align-items:stretch;gap:0;padding:16px 22px 40px;transform:translateX(100%);transition:transform .45s var(--ease);overflow:auto}
   header.solid .menu{top:68px}
-  header.open{background:var(--paper)}
+  body header.open{background:var(--paper);backdrop-filter:none;-webkit-backdrop-filter:none}
+  header.open .menu{height:calc(100vh - 68px);height:calc(100dvh - 68px)}
   header.open .menu{transform:none}
   .menu>a,.sub-toggle{font-family:var(--serif);font-size:28px;padding:18px 0;border-bottom:1px solid var(--line);color:var(--ink)!important;width:100%;justify-content:space-between}
   .menu>a::after,.sub-toggle::after{display:none}
