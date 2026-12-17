@@ -693,7 +693,7 @@ page('gracias.html', 'Gracias | PerPHect', 'Recibimos tu solicitud.', f'''
 # Redirecciones y sitemap
 if os.path.exists(ROOT + 'libro.html'):
     os.remove(ROOT + 'libro.html')
-open(ROOT + '_redirects', 'w').write(f'/libro {LIBRO} 301\n/libro.html {LIBRO} 301\n/aviso-privacidad /aviso-de-privacidad 301\n/aviso-privacidad.html /aviso-de-privacidad 301\n')
+open(ROOT + '_redirects', 'w').write(f'/libro {LIBRO} 301\n/libro.html {LIBRO} 301\n/aviso-privacidad /aviso-de-privacidad 301\n/aviso-privacidad.html /aviso-de-privacidad 301\n/docs/* / 302\n/tools/* / 302\n/CLAUDE.md / 302\n')
 if os.path.exists(ROOT + 'aviso-privacidad.html'):
     os.remove(ROOT + 'aviso-privacidad.html')
 pages = ['index.html', 'servicios.html'] + [s[0].lstrip('/') + '.html' for s in SERVICIOS] + ['el-dilema-de-la-duenitud.html', 'aviso-de-privacidad.html']
